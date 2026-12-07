@@ -1,6 +1,6 @@
-package ru.egortimf.playlistmaker.search
+package ru.egortimf.playlistmaker.presentation.search
 
-import ru.egortimf.playlistmaker.domain.Track
+import ru.egortimf.playlistmaker.domain.model.Track
 
 internal sealed interface SearchState {
     data object Initial : SearchState

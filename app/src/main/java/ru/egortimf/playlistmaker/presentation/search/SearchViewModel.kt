@@ -1,4 +1,4 @@
-package ru.egortimf.playlistmaker.search
+package ru.egortimf.playlistmaker.presentation.search
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -7,7 +7,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import ru.egortimf.playlistmaker.domain.TracksRepository
+import ru.egortimf.playlistmaker.domain.api.TracksRepository
 
 internal class SearchViewModel(private val tracksRepository: TracksRepository) : ViewModel() {
     private val screenState = MutableStateFlow<SearchState>(SearchState.Initial)

@@ -1,4 +1,4 @@
-package ru.egortimf.playlistmaker
+package ru.egortimf.playlistmaker.ui
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ru.egortimf.playlistmaker.R
 
 @Composable
 internal fun SettingsScreen(
