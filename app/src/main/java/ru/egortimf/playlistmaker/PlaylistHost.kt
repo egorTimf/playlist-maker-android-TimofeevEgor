@@ -12,7 +12,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import ru.egortimf.playlistmaker.domain.Track
-import ru.egortimf.playlistmaker.search.SearchViewModel
+import org.koin.androidx.compose.koinViewModel
 
 internal enum class PlaylistScreen { Main, Search, Settings, Track }
 
@@ -20,7 +20,6 @@ internal enum class PlaylistScreen { Main, Search, Settings, Track }
 internal fun PlaylistHost(
     navController: NavHostController,
     darkTheme: Boolean,
-    searchViewModel: SearchViewModel,
     onThemeChanged: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
@@ -54,7 +53,7 @@ internal fun PlaylistHost(
             }
             composable(PlaylistScreen.Search.name) {
                 SearchScreen(
-                    viewModel = searchViewModel,
+                    viewModel = koinViewModel(),
                     onTrackSelected = ::openTrack,
                     onBack = { navController.popBackStack() }
                 )

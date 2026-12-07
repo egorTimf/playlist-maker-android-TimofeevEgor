@@ -10,12 +10,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.navigation.compose.rememberNavController
-import org.koin.androidx.viewmodel.ext.android.viewModel
-import ru.egortimf.playlistmaker.search.SearchViewModel
 
 class MainActivity : ComponentActivity() {
-    private val searchViewModel: SearchViewModel by viewModel()
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -33,7 +29,6 @@ class MainActivity : ComponentActivity() {
                 PlaylistHost(
                     navController = rememberNavController(),
                     darkTheme = darkTheme,
-                    searchViewModel = searchViewModel,
                     onThemeChanged = { enabled ->
                         darkOverride = enabled
                         preferences.edit().putBoolean("dark_theme", enabled).apply()
