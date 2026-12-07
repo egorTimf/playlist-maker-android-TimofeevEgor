@@ -1,6 +1,5 @@
 package ru.egortimf.playlistmaker.ui
 
-import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -9,10 +8,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import ru.egortimf.playlistmaker.domain.model.Track
 import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 import ru.egortimf.playlistmaker.R
 
 internal enum class PlaylistScreen { Main, Search, Settings, Track }
@@ -28,8 +30,7 @@ internal fun PlaylistHost(
         navController.navigate(screen.name) { launchSingleTop = true }
     }
     fun openTrack(track: Track) {
-        val parts = listOf(track.title, track.artist, track.duration).map(Uri::encode)
-        navController.navigate(PlaylistScreen.Track.name + "/" + parts.joinToString("/")) {
+        navController.navigate(PlaylistScreen.Track.name + "/" + track.id) {
             launchSingleTop = true
         }
     }
@@ -59,11 +60,13 @@ internal fun PlaylistHost(
                     onBack = { navController.popBackStack() }
                 )
             }
-            composable(PlaylistScreen.Track.name + "/{title}/{artist}/{duration}") { entry ->
+            composable(
+                route = PlaylistScreen.Track.name + "/{trackId}",
+                arguments = listOf(navArgument("trackId") { type = NavType.IntType })
+            ) { entry ->
+                val trackId = requireNotNull(entry.arguments).getInt("trackId")
                 TrackScreen(
-                    title = entry.arguments?.getString("title").orEmpty(),
-                    artist = entry.arguments?.getString("artist").orEmpty(),
-                    duration = entry.arguments?.getString("duration").orEmpty(),
+                    viewModel = koinViewModel(parameters = { parametersOf(trackId) }),
                     onBack = { navController.popBackStack() }
                 )
             }

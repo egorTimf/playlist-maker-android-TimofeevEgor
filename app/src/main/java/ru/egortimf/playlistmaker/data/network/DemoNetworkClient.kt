@@ -13,6 +13,11 @@ internal class DemoNetworkClient : NetworkClient {
         return TracksSearchResponse(200, matches)
     }
 
+    override suspend fun loadTrack(trackId: Int): TrackDto? {
+        delay(3_000)
+        return catalog.firstOrNull { it.id == trackId }
+    }
+
     private val catalog = listOf(
         TrackDto(1, "Smells Like Teen Spirit", "Nirvana", 301_000),
         TrackDto(2, "Billie Jean", "Michael Jackson", 294_000),
