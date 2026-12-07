@@ -1,12 +1,18 @@
 package ru.egortimf.playlistmaker
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -14,6 +20,12 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.SearchOff
+import androidx.compose.material.icons.filled.WarningAmber
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -29,14 +41,53 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ru.egortimf.playlistmaker.domain.Track
+import ru.egortimf.playlistmaker.search.SearchState
+import ru.egortimf.playlistmaker.search.SearchViewModel
 import androidx.compose.ui.unit.dp
 
 @Composable
-internal fun SearchScreen(onBack: () -> Unit) {
+internal fun SearchScreen(
+    viewModel: SearchViewModel,
+    onTrackSelected: (Track) -> Unit,
+    onBack: () -> Unit
+) {
     var query by rememberSaveable { mutableStateOf("") }
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val focusManager = LocalFocusManager.current
+    fun runSearch() {
+        focusManager.clearFocus()
+        viewModel.search(query)
+    }
+
     Column {
         ScreenHeader(R.string.search, onBack)
-        SearchInput(query, onQueryChanged = { query = it }, onSearch = {})
+        SearchInput(
+            query = query,
+            onQueryChanged = {
+                query = it
+                viewModel.clear()
+            },
+            onSearch = ::runSearch
+        )
+        when (val result = state) {
+            SearchState.Initial -> Unit
+            SearchState.Searching -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+            }
+            is SearchState.Success -> if (result.tracks.isEmpty()) {
+                SearchMessage(R.string.no_tracks)
+            } else {
+                LazyColumn(Modifier.padding(top = 8.dp)) {
+                    items(result.tracks, key = { it.id }) { track ->
+                        TrackListItem(track, onClick = { onTrackSelected(track) })
+                    }
+                }
+            }
+            SearchState.Fail -> SearchMessage(R.string.search_error, onRetry = ::runSearch)
+        }
     }
 }
 
@@ -79,6 +130,51 @@ internal fun SearchInput(query: String, onQueryChanged: (String) -> Unit, onSear
                 }) {
                     Icon(Icons.Default.Clear, stringResource(R.string.clear_search), tint = colors.onSurface)
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TrackListItem(track: Track, onClick: () -> Unit) {
+    Surface(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                Modifier.size(44.dp)
+                    .background(MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(6.dp)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.Default.MusicNote, contentDescription = null)
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(track.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    stringResource(R.string.track_caption, track.artist, track.duration),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SearchMessage(message: Int, onRetry: (() -> Unit)? = null) {
+    Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(
+                if (onRetry == null) Icons.Default.SearchOff else Icons.Default.WarningAmber,
+                contentDescription = null,
+                modifier = Modifier.size(64.dp)
+            )
+            Text(stringResource(message), Modifier.padding(vertical = 12.dp))
+            if (onRetry != null) {
+                Button(onClick = onRetry) { Text(stringResource(R.string.search_retry)) }
             }
         }
     }
