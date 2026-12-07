@@ -1,4 +1,4 @@
-package ru.egortimf.playlistmaker
+package ru.egortimf.playlistmaker.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Row
@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ru.egortimf.playlistmaker.R
 
 @Composable
 internal fun ScreenHeader(@StringRes title: Int, onBack: () -> Unit) {

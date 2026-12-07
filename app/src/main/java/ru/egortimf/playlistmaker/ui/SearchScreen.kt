@@ -1,4 +1,4 @@
-package ru.egortimf.playlistmaker
+package ru.egortimf.playlistmaker.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -46,10 +46,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import ru.egortimf.playlistmaker.domain.Track
-import ru.egortimf.playlistmaker.search.SearchState
-import ru.egortimf.playlistmaker.search.SearchViewModel
+import ru.egortimf.playlistmaker.domain.model.Track
+import ru.egortimf.playlistmaker.presentation.search.SearchState
+import ru.egortimf.playlistmaker.presentation.search.SearchViewModel
 import androidx.compose.ui.unit.dp
+import ru.egortimf.playlistmaker.R
 
 @Composable
 internal fun SearchScreen(

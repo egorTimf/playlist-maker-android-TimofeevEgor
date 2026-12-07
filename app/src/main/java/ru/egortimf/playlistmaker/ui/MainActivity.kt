@@ -1,4 +1,4 @@
-package ru.egortimf.playlistmaker
+package ru.egortimf.playlistmaker.ui
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity

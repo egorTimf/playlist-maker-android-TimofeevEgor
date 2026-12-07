@@ -1,4 +1,4 @@
-package ru.egortimf.playlistmaker
+package ru.egortimf.playlistmaker.ui
 
 import android.net.Uri
 import android.widget.Toast
@@ -11,8 +11,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import ru.egortimf.playlistmaker.domain.Track
+import ru.egortimf.playlistmaker.domain.model.Track
 import org.koin.androidx.compose.koinViewModel
+import ru.egortimf.playlistmaker.R
 
 internal enum class PlaylistScreen { Main, Search, Settings, Track }
 

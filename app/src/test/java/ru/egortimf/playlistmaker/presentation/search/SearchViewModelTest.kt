@@ -1,4 +1,4 @@
-package ru.egortimf.playlistmaker.search
+package ru.egortimf.playlistmaker.presentation.search
 
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
@@ -13,8 +13,8 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
-import ru.egortimf.playlistmaker.domain.Track
-import ru.egortimf.playlistmaker.domain.TracksRepository
+import ru.egortimf.playlistmaker.domain.model.Track
+import ru.egortimf.playlistmaker.domain.api.TracksRepository
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SearchViewModelTest {
