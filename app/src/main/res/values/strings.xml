@@ -16,4 +16,9 @@
     <string name="mail_subject">Сообщение разработчикам и разработчицам приложения Playlist Maker</string>
     <string name="mail_body">Спасибо разработчикам и разработчицам за крутое приложение!</string>
     <string name="external_app_unavailable">Подходящее приложение не установлено</string>
+    <string name="track_details">Детали трека</string>
+    <string name="track_caption">%1$s • %2$s</string>
+    <string name="no_tracks">Ничего не нашлось</string>
+    <string name="search_error">Проблемы со связью</string>
+    <string name="search_retry">Обновить</string>
 </resources>
