@@ -35,6 +35,8 @@ class SearchViewModelTest {
     fun successiveRequestsCannotPublishStaleResults() = runTest {
         val viewModel = SearchViewModel(
             object : TracksRepository {
+                override suspend fun loadTrackDetail(trackId: Int): Track? = null
+
                 override suspend fun searchTracks(expression: String): List<Track> {
                     delay(1000)
                     return if (expression == "love") listOf(track) else emptyList()
@@ -56,6 +58,8 @@ class SearchViewModelTest {
     fun failureCanBeClearedBeforeRetry() = runTest {
         val viewModel = SearchViewModel(
             object : TracksRepository {
+                override suspend fun loadTrackDetail(trackId: Int): Track? = null
+
                 override suspend fun searchTracks(expression: String): List<Track> {
                     if (expression == "first") throw IOException()
                     return listOf(track)

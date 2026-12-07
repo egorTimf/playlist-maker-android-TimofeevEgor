@@ -21,4 +21,8 @@
     <string name="no_tracks">Ничего не нашлось</string>
     <string name="search_error">Проблемы со связью</string>
     <string name="search_retry">Обновить</string>
+    <string name="load_track">Загрузить трек</string>
+    <string name="track_load_hint">Нажмите кнопку, чтобы открыть информацию о треке</string>
+    <string name="track_loading">Загрузка…</string>
+    <string name="track_load_error">Не удалось загрузить информацию о треке</string>
 </resources>
