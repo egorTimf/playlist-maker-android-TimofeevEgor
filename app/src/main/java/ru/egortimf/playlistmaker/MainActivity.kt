@@ -1,5 +1,6 @@
 package ru.egortimf.playlistmaker
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -40,10 +41,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             PlaylistTheme {
                 MainScreen(
-                    onSearch = { showMenuToast(R.string.search) },
+                    onSearch = { startActivity(Intent(this, SearchActivity::class.java)) },
                     onPlaylists = { showMenuToast(R.string.playlists) },
                     onFavorites = { showMenuToast(R.string.favorites) },
-                    onSettings = { showMenuToast(R.string.settings) }
+                    onSettings = { startActivity(Intent(this, SettingsActivity::class.java)) }
                 )
             }
         }
