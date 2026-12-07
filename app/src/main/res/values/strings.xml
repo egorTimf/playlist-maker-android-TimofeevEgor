@@ -1,3 +1,28 @@
 <resources>
     <string name="app_name">Playlist Maker</string>
+    <string name="search">Поиск</string>
+    <string name="playlists">Плейлисты</string>
+    <string name="favorites">Избранное</string>
+    <string name="settings">Настройки</string>
+    <string name="back">Назад</string>
+    <string name="menu_toast">Нажата кнопка “%1$s”</string>
+    <string name="clear_search">Очистить запрос</string>
+    <string name="dark_theme">Тёмная тема</string>
+    <string name="share_app">Поделиться приложением</string>
+    <string name="email_developers">Написать разработчикам</string>
+    <string name="user_agreement">Пользовательское соглашение</string>
+    <string name="offer_url" translatable="false">https://yandex.ru/legal/praktikum_offer/</string>
+    <string name="share_text">Playlist Maker — учебный проект Яндекс Практикума. %1$s</string>
+    <string name="mail_subject">Сообщение разработчикам и разработчицам приложения Playlist Maker</string>
+    <string name="mail_body">Спасибо разработчикам и разработчицам за крутое приложение!</string>
+    <string name="external_app_unavailable">Подходящее приложение не установлено</string>
+    <string name="track_details">Детали трека</string>
+    <string name="track_caption">%1$s • %2$s</string>
+    <string name="no_tracks">Ничего не нашлось</string>
+    <string name="search_error">Проблемы со связью</string>
+    <string name="search_retry">Обновить</string>
+    <string name="load_track">Загрузить трек</string>
+    <string name="track_load_hint">Нажмите кнопку, чтобы открыть информацию о треке</string>
+    <string name="track_loading">Загрузка…</string>
+    <string name="track_load_error">Не удалось загрузить информацию о треке</string>
 </resources>
